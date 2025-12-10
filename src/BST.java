@@ -2,8 +2,8 @@ import java.util.ArrayList;
 
 /**
  * An Integer Binary Search Tree
- * @author: Your Name Here
- * @version: Date
+ * @author: Nate Barad
+ * @version: 12/9/2025
  */
 
 public class BST {
@@ -47,7 +47,13 @@ public class BST {
      * @return true if val is in the tree, false otherwise
      */
     public boolean search(int val) {
-        // TODO: Complete the search function
+
+        ArrayList<BSTNode> arr = new ArrayList<>(getInorder());
+        for (BSTNode n : arr) {
+            if (n.getVal() == val) {
+                return true;
+            }
+        }
         return false;
     }
 
@@ -55,26 +61,77 @@ public class BST {
      * @return ArrayList of BSTNodes in inorder
      */
     public ArrayList<BSTNode> getInorder() {
-        // TODO: Complete inorder traversal
-        return null;
+
+        return helperIn(root);
+    }
+
+    public ArrayList<BSTNode> helperIn(BSTNode n) {
+        if (n == null) {
+            return null;
+        }
+
+        ArrayList<BSTNode> arr = new ArrayList<>();
+        if (!(n.getLeft() == null)) {
+            arr.addAll(helperIn(n.getLeft()));
+        }
+        arr.add(n);
+        if (!(n.getRight() == null)) {
+            arr.addAll(helperIn(n.getRight()));
+        }
+        return arr;
     }
 
     /**
      * @return ArrayList of BSTNodes in preorder
      */
     public ArrayList<BSTNode> getPreorder() {
-        // TODO: Complete preorder traversal
-        return null;
+
+        return helperPre(root);
     }
 
+    public ArrayList<BSTNode> helperPre(BSTNode n) {
+        if (n == null) {
+            return null;
+        }
+
+        ArrayList<BSTNode> arr = new ArrayList<>();
+
+        arr.add(n);
+        if (!(n.getLeft() == null)) {
+            arr.addAll(helperPre(n.getLeft()));
+        }
+
+        if (!(n.getRight() == null)) {
+            arr.addAll(helperPre(n.getRight()));
+        }
+        return arr;
+    }
     /**
      * @return ArrayList of BSTNodes in postorder
      */
     public ArrayList<BSTNode> getPostorder() {
-        // TODO: Complete postorder traversal
-        return null;
+
+        return helperPre(root);
     }
 
+    public ArrayList<BSTNode> helperPost(BSTNode n) {
+        if (n == null) {
+            return null;
+        }
+
+        ArrayList<BSTNode> arr = new ArrayList<>();
+
+
+        if (!(n.getLeft() == null)) {
+            arr.addAll(helperPost(n.getLeft()));
+        }
+
+        if (!(n.getRight() == null)) {
+            arr.addAll(helperPost(n.getRight()));
+        }
+        arr.add(n);
+        return arr;
+    }
     /**
      * Inserts the given integer value to the tree
      * if it does not already exist. Modifies the
@@ -82,7 +139,28 @@ public class BST {
      * @param val The value ot insert
      */
     public void insert(int val) {
-        // TODO: Complete insert
+        insertHelper(val, root);
+    }
+
+    public void insertHelper(int val, BSTNode n) {
+        if (val == n.getVal()) {
+            return;
+        }
+
+        if (val < n.getVal()) {
+            if (n.getLeft() == null) {
+                n.setLeft(new BSTNode(val));
+                return;
+            }
+            insertHelper(val, n.getLeft());
+        }
+        else {
+            if (n.getRight() == null) {
+                n.setRight(new BSTNode(val));
+                return;
+            }
+            insertHelper(val, n.getRight());
+        }
     }
 
     /**
@@ -92,7 +170,13 @@ public class BST {
      */
     public boolean isValidBST() {
         // TODO: Optional Challenge!
-        return false;
+        ArrayList<BSTNode> arr = new ArrayList<>(getInorder());
+        for (int i = 0; i < arr.size() - 1; i++) {
+            if (arr.get(i).getVal() > arr.get(i + 1).getVal()) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public static void main(String[] args) {
@@ -122,5 +206,7 @@ public class BST {
         System.out.println("\nInorder traversal of binary tree is");
         sol = tree.getInorder();
         printNodes(sol);
+
+        System.out.println(tree.isValidBST());
     }
 }
