@@ -48,9 +48,27 @@ public class BST {
      */
     public boolean search(int val) {
 
-        ArrayList<BSTNode> arr = new ArrayList<>(getInorder());
-        for (BSTNode n : arr) {
-            if (n.getVal() == val) {
+//        ArrayList<BSTNode> arr = new ArrayList<>(getInorder());
+//        for (BSTNode n : arr) {
+//            if (n.getVal() == val) {
+//                return true;
+//            }
+//        }
+
+        return searchHelper(val, root);
+    }
+
+    public boolean searchHelper(int val, BSTNode n) {
+        if (n.getVal() == val) {
+            return true;
+        }
+        else if (!(n.getLeft() == null)) {
+            if (searchHelper(val, n.getLeft())) {
+                return true;
+            }
+        }
+        if (!(n.getRight() == null)) {
+            if (searchHelper(val, n.getRight())) {
                 return true;
             }
         }
