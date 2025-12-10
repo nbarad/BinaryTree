@@ -203,6 +203,7 @@ public class BST {
         printNodes(sol);
 
         tree.insert(8);
+        tree.insert(12);
         System.out.println("\nInorder traversal of binary tree is");
         sol = tree.getInorder();
         printNodes(sol);
